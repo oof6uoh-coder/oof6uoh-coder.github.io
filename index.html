@@ -5949,7 +5949,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       if (applied.kept) msg.push('이어가는 퀘스트 ' + applied.kept + '개');
       if (applied.jobs) msg.push('공고 ' + applied.jobs + '개');
       if (applied.todos) msg.push('투두 ' + applied.todos + '개');
-      if (applied.topicKept) msg.push('주제는 그대로 유지');
+      if (applied.topicKept) msg.push('주제는 그대로 유지 · ' + LAB_CAT_LABEL[plan.topicCat || 'major'] + ' 탭에 담아둠');
       else if (applied.topic) msg.push(LAB_CAT_LABEL[plan.topicCat || 'major'] + ' 특강');
       if (!msg.length) msg.push('새로 넣을 내용이 없어요 — 이미 들어와 있어요');
       var onlyTodos = applied.todos && !applied.quests && !applied.kept && !applied.jobs && !applied.topic && !applied.topicKept && !applied.cleared;
