@@ -2116,7 +2116,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
               { "text": "기출 10문제 풀기", "tag": "study", "pri": "high" } ],
   "note":   "오늘의 한마디"
 }</pre>
-        <b>type</b>은 <code>pomodoro</code> / <code>study</code> / <code>career</code> / <code>self</code> 중 하나면 돼요.
+        <b>type</b>은 <code>pomodoro</code> / <code>study</code> / <code>history</code>(🏺 한국사) / <code>career</code> / <code>self</code> 중 하나면 돼요.
         <b>todos</b>는 글자만 적어도 되고, <code>tag</code>(<code>study</code> 공부 · <code>major</code> 전공 · <code>career</code> 취업 · <code>life</code> 일상)와 <code>pri</code>(<code>high</code> · <code>mid</code> · <code>low</code>)를 붙여도 돼요.
         <b>topic</b>의 <code>category</code>는 <code>major</code>(전공) · <code>history</code>(한국사) · <code>trivia</code>(상식) — 없으면 태그·제목으로 알아서 나눠요.
         JSON 코드블록(<code>```</code>)이 섞여 있어도 알아서 잘라서 읽고, <b>퀘스트만</b>·<b>투두만</b>·<b>공고만</b> 보내도 돼요.
@@ -2236,6 +2236,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
   var QUEST_TYPE = {
     pomodoro: { label: '집중', emoji: '🍅', chip: 'mint' },
     study: { label: '전공', emoji: '🔭', chip: 'lav' },
+    history: { label: '한국사', emoji: '🏺', chip: 'lav' },
     career: { label: '취업', emoji: '✉️', chip: 'gold' },
     self: { label: '자기관리', emoji: '🌿', chip: '' }
   };
@@ -3604,8 +3605,16 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     return true;
   }
 
+  // 퀘스트 종류 배지 — type 이 'history' 면 🏺 한국사, 예전에 'study'로 들어온 한국사 퀘스트도 🏺 한국사로 보여준다
+  function questTypeInfo(q) {
+    q = q || {};
+    var t = q.type;
+    if (t === 'study' && /한국사/.test(String(q.title || ''))) t = 'history';
+    return D.QUEST_TYPE[t] || D.QUEST_TYPE.self;
+  }
+
   function questRow(q, big) {
-    var ty = D.QUEST_TYPE[q.type] || D.QUEST_TYPE.self;
+    var ty = questTypeInfo(q);
     var prog = (q.need && q.need > 1) ? ' <span class="chip">' + Math.min(q.prog || 0, q.need) + '/' + q.need + '</span>' : '';
     if (big) {
       return '<div class="big-quest' + (q.done ? ' done' : '') + '" data-q="' + esc(q.id) + '">' +
@@ -3674,7 +3683,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
         '<div class="hist-day-hd"><b>' + esc(d ? D.prettyDate(d) : '날짜 없음') + '</b>' +
         '<span>' + items.length + '개 · +' + exp + ' EXP · +' + coins + ' 🪙</span></div>' +
         items.map(function (h) {
-          var ty = D.QUEST_TYPE[h.type] || D.QUEST_TYPE.self;
+          var ty = questTypeInfo(h);
           return '<div class="hist-item"><span class="chip ' + ty.chip + '">' + ty.emoji + ' ' + ty.label + '</span>' +
             '<span class="hist-t">' + esc(h.title) + '</span>' +
             '<span class="hist-r">+' + (h.exp || 0) + ' EXP · +' + (h.coins || 0) + ' 🪙</span></div>';
@@ -5727,7 +5736,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       id: TODAY + '#c' + i,
       title: title,
       desc: String(q.desc || q.description || ''),
-      type: (['pomodoro', 'study', 'career', 'self'].indexOf(q.type) > -1 ? q.type : 'study'),
+      type: (['pomodoro', 'study', 'history', 'career', 'self'].indexOf(q.type) > -1 ? q.type : 'study'),
       exp: Math.max(5, Math.min(200, parseInt(q.exp, 10) || 30)),
       coins: Math.max(0, Math.min(300, parseInt(q.coins, 10) || 15)),
       need: Math.max(1, Math.min(9, parseInt(q.need, 10) || 1)),
