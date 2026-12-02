@@ -4441,9 +4441,9 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     var ok = oi === q.a;
     if (ok) {
       p.correct = (p.correct || 0) + 1;
-      reward(15, 8);
+      reward(5, 3);
       Audio.chime();
-      toast('🎓 정답! <b>+15 EXP</b> · +8 코인', 'good');
+      toast('🎓 정답! <b>+5 EXP</b> · +3 코인', 'good');
       // 전공 공부 퀘스트 진행
       var sq = S.quests.filter(function (x) { return x.type === 'study' && !x.done; })[0];
       if (sq) setTimeout(function () { completeQuest(sq); }, 600);
