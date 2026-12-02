@@ -560,6 +560,13 @@ input,textarea,select{font-family:inherit;color:inherit}
 .tabs{display:flex;gap:4px;padding:4px;background:rgba(10,7,18,.4);border-radius:14px;border:1px solid var(--stroke);margin-bottom:16px;width:fit-content}
 .tabs button{padding:8px 15px;border-radius:11px;font-size:11.5px;font-weight:800;color:var(--muted);transition:.16s}
 .tabs button.on{background:linear-gradient(180deg,rgba(247,198,221,.9),rgba(238,157,196,.8));color:#43263c;box-shadow:0 4px 12px -6px rgba(238,157,196,.9)}
+/* 🔭 연구실 카테고리 탭 (전공 / 한국사 / 상식) */
+.tabs.lab-cats{background:rgba(10,7,18,.28);margin-bottom:10px}
+.tabs.lab-cats button{padding:9px 18px}
+.lab-empty{padding:30px 18px;text-align:center;border:1px dashed rgba(188,170,232,.34);border-radius:16px;background:rgba(255,255,255,.03);color:var(--muted-2);line-height:1.75}
+.lab-empty .em{display:block;font-size:32px;margin-bottom:8px;line-height:1.1}
+.lab-empty b{display:block;font-size:12.5px;font-weight:800;color:#efe7ff;margin-bottom:5px}
+.lab-empty span{font-size:11px}
 .resume-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:980px){.resume-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.resume-grid{grid-template-columns:1fr}}
@@ -1258,6 +1265,9 @@ html[data-theme="day"] .q-tag.crover{background:rgba(143,124,196,.18);color:#5d4
 html[data-theme="day"] .fs{background:#fff;border-color:var(--stroke)}
 html[data-theme="day"] .week-dots i{background:rgba(74,52,110,.09)}
 html[data-theme="day"] .tabs{background:rgba(74,52,110,.06)}
+html[data-theme="day"] .tabs.lab-cats{background:rgba(74,52,110,.05)}
+html[data-theme="day"] .lab-empty{background:#fff;border-color:rgba(74,52,110,.2);color:#8d85a3}
+html[data-theme="day"] .lab-empty b{color:#2f2842}
 html[data-theme="day"] .r-item:hover{background:rgba(74,52,110,.05)}
 html[data-theme="day"] .r-bar{background:rgba(74,52,110,.14)}
 html[data-theme="day"] .resume-group h4{color:#3f3656}
@@ -1808,24 +1818,30 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
   <div class="modal lg" id="mLab" style="display:none">
     <div class="modal-hd">
       <div class="micon">🔭</div>
-      <div><h2>마법사 고양이 천문대</h2><p>네트워크 기초부터 차근차근 · STEP 1 ~ 8</p></div>
+      <div><h2>마법사 고양이 천문대</h2><p>전공 · 한국사 · 상식 탭으로 나눠서 주제와 퀴즈를 봐요</p></div>
       <button class="modal-x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="modal-bd">
+      <div class="tabs lab-cats" id="labCatTabs">
+        <button class="on" data-labcat="major">💻 전공</button>
+        <button data-labcat="history">🏺 한국사</button>
+        <button data-labcat="trivia">💡 상식</button>
+      </div>
       <div class="tabs" id="labTabs">
-        <button class="on" data-labtab="plan">📚 네트워크 8단계</button>
+        <button class="on" data-labtab="plan">📚 주제 · 퀴즈</button>
         <button data-labtab="wrong">📕 오답노트<span class="tabn zero" id="wrongTabN">0</span></button>
       </div>
 
       <div id="labPlan">
-        <div class="lab-prog">
+        <div class="lab-prog" id="labProgRow">
           <span class="ptxt" id="stepProgTxt">STEP 1 / 8</span>
           <span class="pbar"><i id="stepProgBar" style="width:0%"></i></span>
           <span class="ptxt" id="stepProgN">0단계 완료</span>
         </div>
-        <div class="study-wrap">
+        <div class="lab-empty" id="labEmpty" style="display:none"></div>
+        <div class="study-wrap" id="labStudyWrap">
           <div>
-            <div class="sec-title">📚 오늘의 단계 <span class="n" id="topicCount">8</span></div>
+            <div class="sec-title"><span id="labListTitle">📚 오늘의 단계</span> <span class="n" id="topicCount">8</span></div>
             <div class="topic-list" id="topicList"></div>
             <div class="note-box" id="noteBox" style="margin-top:14px"></div>
           </div>
@@ -2067,7 +2083,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
   <div class="modal" id="mImport" style="display:none">
     <div class="modal-hd">
       <div class="micon">✨</div>
-      <div><h2>크로버 데일리 퀘스트</h2><p>받은 코드를 붙여넣으면 새 퀘스트가 더해져요 · 끝내지 못한 퀘스트는 그대로 이어져요</p></div>
+      <div><h2>크로버 데일리 퀘스트</h2><p>퀘스트 · 공고 · 오늘 특강 · 투두 공방 할 일을 한 번에 담아요 · 끝내지 못한 퀘스트는 그대로 이어져요</p></div>
       <button class="modal-x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="modal-bd">
@@ -2093,12 +2109,17 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
                 "role": "네트워크", "link": "https://...",
                 "due": "2026-11-30" } ],
   "topic":  { "title": "특강 제목", "summary": "한 줄 요약",
+              "category": "history", "tags": ["한국사"],
               "questions": [ { "q": "질문", "options": ["A","B","C","D"],
                                "answer": 0, "ex": "해설" } ] },
+  "todos":  [ "한국사 선사시대 정리",
+              { "text": "기출 10문제 풀기", "tag": "study", "pri": "high" } ],
   "note":   "오늘의 한마디"
 }</pre>
         <b>type</b>은 <code>pomodoro</code> / <code>study</code> / <code>career</code> / <code>self</code> 중 하나면 돼요.
-        JSON 코드블록(<code>```</code>)이 섞여 있어도 알아서 잘라서 읽고, <b>퀘스트만</b> 보내도 되고 <b>공고만</b> 보내도 돼요.
+        <b>todos</b>는 글자만 적어도 되고, <code>tag</code>(<code>study</code> 공부 · <code>major</code> 전공 · <code>career</code> 취업 · <code>life</code> 일상)와 <code>pri</code>(<code>high</code> · <code>mid</code> · <code>low</code>)를 붙여도 돼요.
+        <b>topic</b>의 <code>category</code>는 <code>major</code>(전공) · <code>history</code>(한국사) · <code>trivia</code>(상식) — 없으면 태그·제목으로 알아서 나눠요.
+        JSON 코드블록(<code>```</code>)이 섞여 있어도 알아서 잘라서 읽고, <b>퀘스트만</b>·<b>투두만</b>·<b>공고만</b> 보내도 돼요.
       </div>
       <div class="qgrid" style="margin-top:14px" id="importPreview"></div>
     </div>
@@ -2624,7 +2645,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     totalQuests: 0, totalFocusMin: 0,
     questsDate: '', quests: [],
     focusDate: '', focusMinToday: 0, sessionsToday: 0, sessionLog: {},
-    quiz: {}, resume: {}, owned: [], customJobs: [], customTopics: [], labTopic: '',
+    quiz: {}, resume: {}, owned: [], customJobs: [], customTopics: [], labTopic: '', labCat: 'major',
     shop: { owned: [], equipped: [], placed: [], skin: 'white', v: 0 }, jobStatus: {},
     interviewNotes: {}, weatherMock: '',
     dailyStats: {}, dailySeeded: 0, badges: {},
@@ -4257,7 +4278,41 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
      OBSERVATORY (네트워크 기초 8단계 · 오답노트)
      ============================================================ */
   var labTopic = S.labTopic || null, labTab = 'plan';
+  // 🔭 연구실 탭: 💻 전공 / 🏺 한국사 / 💡 상식
+  var LAB_CATS = ['major', 'history', 'trivia'];
+  var LAB_CAT_LABEL = { major: '💻 전공', history: '🏺 한국사', trivia: '💡 상식' };
+  var LAB_CAT_TITLE = { major: '📚 네트워크 · 전공 주제', history: '🏺 한국사 주제', trivia: '💡 상식 주제' };
+  var LAB_CAT_EMPTY = {
+    major: ['💻', '전공 주제가 아직 없어요', '크로버 퀘스트로 받은 전공 특강이 이 탭에 담겨요.<br>기본 네트워크 8단계는 <b>📚 주제 · 퀴즈</b>에 그대로 있어요.'],
+    history: ['🏺', '한국사 주제가 아직 없어요', '크로버 퀘스트(JSON)로 한국사 특강을 보내면<br>이 탭에 제목·요약·퀴즈가 차곡차곡 쌓여요.'],
+    trivia: ['💡', '상식 주제가 아직 없어요', '크로버가 보낸 상식 퀴즈도 이 탭에 모여요.<br>받은 코드를 붙여넣으면 바로 여기에 담겨요.']
+  };
+  var labCat = LAB_CATS.indexOf(S.labCat) > -1 ? S.labCat : 'major';
   function topics() { return (S.customTopics || []).concat(D.TOPICS); }
+  // 새로 들어온 주제의 탭 — category 가 있으면 그대로, 없으면 태그·제목 키워드로
+  function classifyTopic(tp) {
+    tp = tp || {};
+    if (LAB_CATS.indexOf(tp.category) > -1) return tp.category;
+    var tags = Array.isArray(tp.tags) ? tp.tags.map(String) : [];
+    var hay = String(tp.title || '') + ' ' + tags.join(' ');
+    if (/한국사|선사|고조선|삼국|고려|조선|근현대|한능검/.test(hay)) return 'history';
+    if (/상식|퀴즈|생활/.test(hay)) return 'trivia';
+    return 'major';
+  }
+  function labCatOf(tp) {
+    if (!tp) return 'major';
+    if (LAB_CATS.indexOf(tp.category) > -1) return tp.category;   // 저장된 분류가 있으면 그대로
+    if (D.TOPICS.indexOf(tp) > -1) return 'major';                 // 내장 네트워크 기초 8단계
+    return classifyTopic(tp);
+  }
+  function labCatTopics(cat) {
+    return topics().filter(function (t) { return labCatOf(t) === cat; });
+  }
+  function setLabCat(cat) {
+    if (LAB_CATS.indexOf(cat) < 0) cat = 'major';
+    labCat = cat; S.labCat = cat; silentSave();
+    $$('#labCatTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.labcat === labCat); });
+  }
   function topicProgress(tp) {
     var p = S.quiz[tp.id] || {};
     var total = (tp.quiz || []).length;
@@ -4273,12 +4328,41 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     $$('#labTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.labtab === labTab); });
   }
   function renderLab() {
-    var list = topics();
-    if (!labTopic || !list.filter(function (t) { return t.id === labTopic; }).length) labTopic = list[0].id;
-    var picked = list.filter(function (t) { return t.id === labTopic; })[0];
+    $$('#labCatTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.labcat === labCat); });
+    var list = labCatTopics(labCat);
+    var picked = labTopic ? list.filter(function (t) { return t.id === labTopic; })[0] : null;
+    if (!picked && list.length) picked = list[0];
+    var emptyBox = $('#labEmpty'), progRow = $('#labProgRow'), wrap = $('#labStudyWrap');
+    if ($('#labListTitle')) $('#labListTitle').textContent = LAB_CAT_TITLE[labCat] || LAB_CAT_TITLE.major;
+    if (!list.length) {
+      // 이 탭에 아직 주제가 없을 때 — 깔끔한 빈 상태 안내
+      labTopic = null;
+      if (progRow) progRow.style.display = 'none';
+      if (wrap) wrap.style.display = 'none';
+      if (emptyBox) {
+        var e = LAB_CAT_EMPTY[labCat] || LAB_CAT_EMPTY.major;
+        emptyBox.innerHTML = '<span class="em">' + e[0] + '</span><b>' + e[1] + '</b><span>' + e[2] + '</span>';
+        emptyBox.style.display = '';
+      }
+      if ($('#topicList')) $('#topicList').innerHTML = '';
+      if ($('#noteBox')) $('#noteBox').innerHTML = '';
+      if ($('#quizArea')) $('#quizArea').innerHTML = '';
+      if ($('#quizCount')) $('#quizCount').textContent = '0/0';
+      if ($('#topicCount')) $('#topicCount').textContent = '0';
+      if ($('#stepProgBar')) $('#stepProgBar').style.width = '0%';
+      if ($('#stepProgTxt')) $('#stepProgTxt').textContent = '0개 주제';
+      if ($('#stepProgN')) $('#stepProgN').textContent = LAB_CAT_LABEL[labCat] + ' 탭은 비어 있어요';
+      renderWrongNotes();
+      return;
+    }
+    if (emptyBox) emptyBox.style.display = 'none';
+    if (progRow) progRow.style.display = '';
+    if (wrap) wrap.style.display = '';
+    labTopic = picked.id;
     var idx = list.indexOf(picked);
-    if (picked && S.labTopic !== picked.id) { S.labTopic = picked.id; silentSave(); }
-    if ($('#topicCount')) $('#topicCount').textContent = list.length + '단계';
+    var hasSteps = list.some(function (t) { return t.step; });
+    if (S.labTopic !== picked.id) { S.labTopic = picked.id; silentSave(); }
+    if ($('#topicCount')) $('#topicCount').textContent = list.length + (hasSteps ? '단계' : '개');
     if ($('#topicList')) $('#topicList').innerHTML = list.map(function (t) {
       var pr = topicProgress(t);
       var done = pr.total > 0 && pr.correct >= pr.total;
@@ -4295,16 +4379,16 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       (picked.note || []).map(function (p) { return '<p class="note-p">' + p + '</p>'; }).join('') +
       ((picked.summary) ? '<p class="note-p">' + esc(picked.summary) + '</p>' : '') +
       '<div class="step-nav">' +
-      '<button data-step="' + (idx - 1) + '"' + (idx <= 0 ? ' disabled' : '') + '>← 이전 단계</button>' +
-      '<button data-step="' + (idx + 1) + '"' + (idx >= list.length - 1 ? ' disabled' : '') + '>다음 단계 →</button>' +
+      '<button data-step="' + (idx - 1) + '"' + (idx <= 0 ? ' disabled' : '') + '>← 이전 ' + (hasSteps ? '단계' : '주제') + '</button>' +
+      '<button data-step="' + (idx + 1) + '"' + (idx >= list.length - 1 ? ' disabled' : '') + '>다음 ' + (hasSteps ? '단계' : '주제') + ' →</button>' +
       '</div>';
 
     renderQuiz(picked);
 
     var doneN = list.filter(function (t) { var p = topicProgress(t); return p.total > 0 && p.correct >= p.total; }).length;
     if ($('#stepProgBar')) $('#stepProgBar').style.width = (list.length ? Math.round(doneN / list.length * 100) : 0) + '%';
-    if ($('#stepProgTxt')) $('#stepProgTxt').textContent = 'STEP ' + (picked.step || (idx + 1)) + ' / ' + list.length;
-    if ($('#stepProgN')) $('#stepProgN').textContent = doneN + '단계 완료';
+    if ($('#stepProgTxt')) $('#stepProgTxt').textContent = (hasSteps ? 'STEP ' + (picked.step || (idx + 1)) : '주제 ' + (idx + 1)) + ' / ' + list.length;
+    if ($('#stepProgN')) $('#stepProgN').textContent = doneN + (hasSteps ? '단계' : '주제') + ' 완료';
     renderWrongNotes();
   }
   function renderQuiz(tp) {
@@ -5656,9 +5740,49 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     };
   }
 
+  // 📝 투두 공방 — 문자열 또는 { text|title, tag, pri } 를 받는다
+  var TODO_TAG_IMPORT = { study: '공부', major: '전공', career: '취업', life: '일상' };
+  var TODO_PRI_IMPORT = { high: '높음', mid: '보통', low: '낮음' };
+  function todoFromImport(it, i) {
+    var text = '', tag = '공부', pri = '보통';
+    if (typeof it === 'string') text = it;
+    else if (it && typeof it === 'object') {
+      text = it.text || it.title || it.name || it.todo || '';
+      var tg = String(it.tag || '').toLowerCase();
+      if (TODO_TAG_IMPORT[tg]) tag = TODO_TAG_IMPORT[tg];
+      else if (it.tag && TODO_TAG[String(it.tag)] !== undefined) tag = String(it.tag);
+      var pr = String(it.pri || it.priority || '').toLowerCase();
+      if (TODO_PRI_IMPORT[pr]) pri = TODO_PRI_IMPORT[pr];
+      else if (it.pri && TODO_PRI[String(it.pri)] !== undefined) pri = String(it.pri);
+    }
+    text = String(text).replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!text) return null;
+    return {
+      id: 't' + (Date.now() + i).toString(36) + Math.floor(Math.random() * 900 + 100),
+      text: text, tag: tag, pri: pri,
+      done: false, at: TODAY, doneDate: '', awarded: false
+    };
+  }
+
   // 붙여넣은 퀘스트를 '지금 목록에 합치는 계획'만 세운다 (상태는 건드리지 않음)
   function planImport(obj, forceTopic, clearOld) {
-    var plan = { keep: [], added: [], topic: null, hold: null, clearOld: !!clearOld };
+    var plan = { keep: [], added: [], todos: [], topic: null, topicCat: 'major', hold: null, clearOld: !!clearOld };
+    if (obj && Array.isArray(obj.todos) && obj.todos.length) {
+      // 같은 날·같은 내용의 투두는 두 번 들어가지 않게 한다
+      var seenTodo = {};
+      (S.todos || []).forEach(function (t) {
+        if (!t || t.del || !t.text) return;
+        if (!t.done || t.at === TODAY || t.doneDate === TODAY) seenTodo[normTitle(t.text)] = 1;
+      });
+      obj.todos.slice(0, 20).forEach(function (it, i) {
+        var nt = todoFromImport(it, i);
+        if (!nt) return;
+        var k = normTitle(nt.text);
+        if (!k || seenTodo[k]) return;
+        seenTodo[k] = 1;
+        plan.todos.push(nt);
+      });
+    }
     if (obj && Array.isArray(obj.quests) && obj.quests.length) {
       var prevByTitle = {};
       // '비우고 넣기'면 지난 진행도를 물려받지 않는다 (이 팩만 새로 시작)
@@ -5689,6 +5813,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     }
     if (obj && obj.topic && (obj.topic.title || obj.topic.summary)) {
       plan.topic = obj.topic;
+      plan.topicCat = classifyTopic(obj.topic);
       plan.hold = forceTopic ? null : topicHoldReason();
     }
     return plan;
@@ -5705,16 +5830,18 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       out.push('↩︎ <b>끝내지 못한 퀘스트 ' + plan.keep.length + '개</b>는 그대로 이어가요 · ' + names + (plan.keep.length > 3 ? ' 외' : ''));
     }
     if (plan.added.length) out.push('✨ 새 퀘스트 <b>' + plan.added.length + '개</b>를 ' + (plan.clearOld ? '넣어요' : '더해요'));
-    else if (!plan.clearOld) out.push('새로 더할 퀘스트는 없어요. 지금 퀘스트만 이어가요.');
+    else if (!plan.clearOld && !(plan.todos && plan.todos.length)) out.push('새로 더할 퀘스트는 없어요. 지금 퀘스트만 이어가요.');
+    if (plan.todos && plan.todos.length) out.push('📝 투두 공방에 <b>' + plan.todos.length + '개</b>를 넣어요');
     if (plan.topic) {
+      var tabName = LAB_CAT_LABEL[plan.topicCat || 'major'];
       if (plan.hold) {
         var why = plan.hold.study
           ? '미완료 전공 퀘스트 <b>' + esc(plan.hold.study.title) + '</b>'
           : '아직 다 풀지 않은 특강 <b>' + esc(plan.hold.topic.title) + '</b>';
-        out.push('📚 ' + why + ' 때문에 <b>보던 주제는 그대로</b> 두고, 새 특강은 단계 목록에 담아둘게요.');
+        out.push('📚 ' + why + ' 때문에 <b>보던 주제는 그대로</b> 두고, 새 특강은 <b>' + tabName + ' 탭</b>에 담아둘게요.');
         out.push('새 주제로 바로 넘어가려면 아래 <b>새 주제로 바꾸기</b>를 체크하세요.');
       } else {
-        out.push('📚 새 특강 <b>' + esc(plan.topic.title || '특강') + '</b>으로 넘어가요');
+        out.push('📚 새 특강 <b>' + esc(plan.topic.title || '특강') + '</b>을 <b>' + tabName + ' 탭</b>으로 열어요');
       }
     }
     return out.join('<br>');
@@ -5722,7 +5849,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
 
   function applyImport(obj, silent, opts) {
     opts = opts || {};
-    var applied = { quests: 0, jobs: 0, topic: 0, note: false, kept: 0, topicKept: false, cleared: false };
+    var applied = { quests: 0, jobs: 0, todos: 0, topic: 0, note: false, kept: 0, topicKept: false, cleared: false };
     var plan = planImport(obj, !!opts.forceTopic, !!opts.clearOld);
     // 새 목록으로 바뀔 때 사라지는 퀘스트는 '지웠다'고 표시해 둔다 —
     // 표시가 없으면 다음 동기화에 다른 기기 기록에서 도로 살아난다
@@ -5771,6 +5898,9 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       var tp = plan.topic;
       var id = 'custom-' + D.hash(String(tp.title || '') + TODAY);
       var watcher = currentTopic();            // 새 특강을 넣기 전에 '보던 주제'를 기억
+      var tCat = plan.topicCat || classifyTopic(tp);
+      var tTags = (Array.isArray(tp.tags) && tp.tags.length)
+        ? tp.tags.map(function (x) { return String(x); }).slice(0, 6) : ['크로버 추천'];
       var quiz = Array.isArray(tp.questions) ? tp.questions.map(function (q) {
         q = q || {};
         var opts2 = Array.isArray(q.options) ? q.options : (Array.isArray(q.o) ? q.o : []);
@@ -5778,13 +5908,14 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
         return { q: String(q.q || q.question || ''), o: opts2.map(String), a: ans, ex: String(q.ex || q.explain || '') };
       }) : [];
       S.customTopics = S.customTopics.filter(function (x) { return x.id !== id; });
-      S.customTopics.unshift({ id: id, title: String(tp.title || '오늘의 특강'), tags: ['크로버 추천'], note: [String(tp.summary || '')], quiz: quiz, custom: true });
+      S.customTopics.unshift({ id: id, title: String(tp.title || '오늘의 특강'), category: tCat, tags: tTags, note: [String(tp.summary || '')], quiz: quiz, custom: true });
       if (plan.hold) {
         // 미완료 전공 퀘스트 / 아직 못 푼 특강이 있으면 보던 주제를 그대로 둔다 (새 특강은 목록에 담아둠)
         applied.topicKept = true;
-        if (watcher && watcher.id) { labTopic = watcher.id; S.labTopic = watcher.id; }
+        if (watcher && watcher.id) { labTopic = watcher.id; S.labTopic = watcher.id; setLabCat(labCatOf(watcher)); }
       } else {
         labTopic = id; S.labTopic = id;
+        setLabCat(tCat);                 // 새 특강이 들어간 탭으로 자연스럽게 전환
         applied.topic = 1;
       }
     }
@@ -5794,9 +5925,16 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       var nt = $('#newsText');
       if (nt) nt.innerHTML = '<b>크로버의 한마디</b><br>' + esc(S.note);
     }
+    if (plan.todos && plan.todos.length) {
+      S.todos = S.todos || [];
+      // 받은 순서대로 위에서부터 보이게 넣는다
+      plan.todos.slice().reverse().forEach(function (t) { S.todos.unshift(t); });
+      applied.todos = plan.todos.length;
+    }
     S.importedAt = TODAY;
     save();
     paintHud(); renderSideQuests(); renderQuestModal();
+    if (applied.todos) { renderTodo(); renderSideTodo(); }
     if (applied.topic || applied.topicKept) renderLab();
     var keepBox = $('#impKeepNote');
     if (keepBox) {
@@ -5810,9 +5948,12 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       else if (applied.quests) msg.push('새 퀘스트 ' + applied.quests + '개');
       if (applied.kept) msg.push('이어가는 퀘스트 ' + applied.kept + '개');
       if (applied.jobs) msg.push('공고 ' + applied.jobs + '개');
+      if (applied.todos) msg.push('투두 ' + applied.todos + '개');
       if (applied.topicKept) msg.push('주제는 그대로 유지');
-      else if (applied.topic) msg.push('전공 특강');
-      toast('✨ 크로버 퀘스트를 불러왔어요! ' + (msg.length ? '(' + msg.join(' · ') + ')' : ''), 'good', 3400);
+      else if (applied.topic) msg.push(LAB_CAT_LABEL[plan.topicCat || 'major'] + ' 특강');
+      if (!msg.length) msg.push('새로 넣을 내용이 없어요 — 이미 들어와 있어요');
+      var onlyTodos = applied.todos && !applied.quests && !applied.kept && !applied.jobs && !applied.topic && !applied.topicKept && !applied.cleared;
+      toast((onlyTodos ? '📝 투두 공방에 넣었어요! ' : '✨ 크로버 퀘스트를 불러왔어요! ') + '(' + msg.join(' · ') + ')', 'good', 3400);
       Audio.chime();
       if (window.TownScene && TownScene.sparkle) TownScene.sparkle();
     }
@@ -5831,11 +5972,16 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       return '<div class="q-item"><div class="q-check" style="opacity:.3">' + CHECK_SVG + '</div><div class="q-body"><div class="q-txt">' +
         esc(q.title) + '</div><div class="q-desc">↩︎ 이어가는 퀘스트' + (q.fromDate ? ' · ' + esc(D.prettyDate(q.fromDate)) : '') + '</div></div></div>';
     });
+    var todoRows = plan.todos.map(function (t) {
+      return '<div class="q-item"><div class="q-check" style="opacity:.4">' + CHECK_SVG + '</div><div class="q-body"><div class="q-txt">' + esc(t.text) + '</div>' +
+        '<div class="q-desc">📝 투두 · ' + esc(t.tag) + ' · ' + esc(t.pri) + '</div></div></div>';
+    });
     var extra = '';
     if (Array.isArray(obj.jobs)) extra += '<div class="chip gold" style="margin:6px 6px 0 0">✉️ 공고 ' + obj.jobs.length + '개</div>';
-    if (obj.topic) extra += '<div class="chip lav" style="margin:6px 6px 0 0">🔭 ' + esc(obj.topic.title || '특강') + '</div>';
-    var all = keeps.concat(rows);
-    $('#importPreview').innerHTML = (all.length ? all.join('') : '<div class="quest-empty">퀘스트가 없어요.</div>') + (extra ? '<div>' + extra + '</div>' : '');
+    if (plan.todos.length) extra += '<div class="chip sky" style="margin:6px 6px 0 0">📝 투두 ' + plan.todos.length + '개</div>';
+    if (obj.topic) extra += '<div class="chip lav" style="margin:6px 6px 0 0">🔭 ' + esc(obj.topic.title || '특강') + ' · ' + LAB_CAT_LABEL[plan.topicCat || 'major'] + '</div>';
+    var all = keeps.concat(rows).concat(todoRows);
+    $('#importPreview').innerHTML = (all.length ? all.join('') : '<div class="quest-empty">넣을 퀘스트·투두가 없어요.</div>') + (extra ? '<div>' + extra + '</div>' : '');
     var keepBox = $('#impKeepNote');
     if (keepBox) {
       var noteHTML = importNoteHTML(plan);
@@ -5883,11 +6029,13 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       var close = e.target.closest('[data-close]');
       if (close) { closeModal(); return; }
       // lab tabs / step nav / quiz reset / wrong-note log / todo rows
+      var lc = e.target.closest('[data-labcat]');
+      if (lc) { setLabCat(lc.dataset.labcat); setLabTab('plan'); renderLab(); Audio.click(); return; }
       var lt = e.target.closest('[data-labtab]');
       if (lt) { setLabTab(lt.dataset.labtab); Audio.click(); return; }
       var stp = e.target.closest('[data-step]');
       if (stp) {
-        var lst = topics()[+stp.dataset.step];
+        var lst = labCatTopics(labCat)[+stp.dataset.step];
         if (lst) { labTopic = lst.id; renderLab(); Audio.click(); }
         return;
       }
@@ -6291,7 +6439,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     state: S, save: save, paintHud: paintHud, toast: toast, addExp: addExp, addCoins: addCoins,
     audio: Audio,
     openModal: openModal, closeModal: closeModal, renderShop: renderShop, renderCareer: renderCareer,
-    renderTodo: renderTodo, renderLab: renderLab, setLabTab: setLabTab,
+    renderTodo: renderTodo, renderLab: renderLab, setLabTab: setLabTab, setLabCat: setLabCat,
     renderInterview: renderInterview,
     weather: {
       refresh: function (force) { return fetchWeather(!!force); },
