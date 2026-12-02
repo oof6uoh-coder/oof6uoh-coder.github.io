@@ -512,6 +512,9 @@ input,textarea,select{font-family:inherit;color:inherit}
 }
 .big-quest:hover{background:rgba(255,255,255,.065);border-color:var(--stroke-2)}
 .big-quest.done{opacity:.6}
+/* 퀘스트 페이지에서도 완료한 퀘스트는 체크가 보이게 (옆 목록과 같게) */
+.big-quest.done .q-check{background:linear-gradient(180deg,#b9ebd3,#8ad9b9);border-color:transparent;box-shadow:0 0 12px rgba(138,217,185,.45)}
+.big-quest.done .q-check svg{opacity:1;transform:scale(1)}
 .big-quest .q-check{width:22px;height:22px;margin-top:0}
 .big-quest .q-txt{font-size:13.5px}
 .big-quest .q-desc{font-size:11px}
@@ -1132,7 +1135,260 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
   .iv-memo{font-size:12px}
   .iv-tips{font-size:10.5px}
 }
+
+/* ============================================================
+   ☀️ 밝은 테마 (html[data-theme="day"])
+   밤 시간에도 '설정 → 화면 테마 → ☀️ 밝게'로 언제나 낮 화면으로 볼 수 있어요.
+   밤 테마(기본)는 그대로 두고, 밝은 쪽에서만 색을 덮어쓰는 규칙만 모았습니다.
+   ============================================================ */
+.theme-em{font-size:16px;line-height:1;display:block}
+html[data-theme="day"] .theme-btn.on{color:#b9812f;border-color:rgba(201,143,63,.55);background:linear-gradient(180deg,#fff6e6,#ffefdc)}
+html[data-theme="day"]{
+  --bg0:#f3f1fa; --bg1:#f8f5ff; --bg2:#eef1f9;
+  --card:#ffffff; --card-2:#faf8ff; --card-3:#f2eefc;
+  --stroke:rgba(74,52,110,.12); --stroke-2:rgba(74,52,110,.22);
+  --text:#2f2842; --muted:#635b7c; --muted-2:#7d7592;
+  --pink:#c85b93; --pink-2:#d4669c; --pink-3:#b84d80;
+  --mint:#1f8a66; --mint-2:#35a881;
+  --gold:#9a6a26; --gold-2:#c08b3c;
+  --lav:#6f59ab; --lav-2:#8f7cc4; --sky:#3f74b8; --red:#c4574f;
+  --shadow:0 18px 42px -24px rgba(64,46,98,.38), 0 1px 0 rgba(255,255,255,.9) inset;
+  --shadow-soft:0 10px 26px -18px rgba(64,46,98,.34);
+}
+html[data-theme="day"], html[data-theme="day"] body{background-color:#f4f1fb}
+html[data-theme="day"] body{
+  color:var(--text);
+  background:
+    radial-gradient(1100px 700px at 12% -10%, #e9f1ff 0%, transparent 60%),
+    radial-gradient(900px 600px at 88% 8%, #fdeaf4 0%, transparent 55%),
+    radial-gradient(700px 500px at 50% 110%, #e9faf1 0%, transparent 60%),
+    linear-gradient(160deg,#f8f5ff 0%,#f2f4fb 55%,#fdf7f0 100%);
+  background-color:#f4f1fb;
+}
+html[data-theme="day"] body::before{opacity:.18}
+html[data-theme="day"] .avatar-ring{background:linear-gradient(150deg,#efe6ff,#ffe9f4);box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(238,157,196,.18),0 8px 18px -10px rgba(80,60,120,.35)}
+html[data-theme="day"] .brand h1{background:linear-gradient(100deg,#443066 0%,#a24d78 45%,#6f59ab 100%);-webkit-background-clip:text;background-clip:text}
+html[data-theme="day"] .lv-badge{background:rgba(143,124,196,.14);border-color:rgba(143,124,196,.32);color:#5d4a92}
+html[data-theme="day"] .exp-bar{background:rgba(74,52,110,.12);border-color:rgba(74,52,110,.14);box-shadow:inset 0 1px 3px rgba(74,52,110,.14)}
+html[data-theme="day"] .stat,
+html[data-theme="day"] .icon-btn,
+html[data-theme="day"] .qb{background:linear-gradient(180deg,#fff,#fbf9ff);border-color:var(--stroke);box-shadow:var(--shadow-soft)}
+html[data-theme="day"] .icon-btn:hover{color:#2f2842;border-color:var(--stroke-2);background:#fff}
+html[data-theme="day"] .shop-btn{background:linear-gradient(180deg,#fff6e7,#ffeaf5);border-color:rgba(201,143,63,.45);color:#8a5a22}
+html[data-theme="day"] .shop-btn:hover{background:#fff3e0;border-color:rgba(201,143,63,.7)}
+html[data-theme="day"] .shop-btn b{color:#9a6a26}
+html[data-theme="day"] .rail{background:linear-gradient(180deg,#fff,#f8f5ff);border-color:var(--stroke)}
+html[data-theme="day"] .rail-btn:hover{color:#2f2842;background:rgba(110,80,160,.08)}
+html[data-theme="day"] .decorate-btn{background:linear-gradient(180deg,#ffeaf5,#fdf2fb);border-color:rgba(214,102,159,.28);color:#a24d78}
+html[data-theme="day"] .decorate-btn:hover{background:#ffe0f1}
+html[data-theme="day"] .stage{background:radial-gradient(120% 90% at 50% 20%,#eaf5ff 0%,#f7fbff 60%,#fff4ea 100%);border-color:var(--stroke)}
+html[data-theme="day"] .stage::after{box-shadow:inset 0 0 60px 8px rgba(90,120,170,.12)}
+html[data-theme="day"] .stage-chip{background:rgba(255,255,255,.8);border-color:rgba(74,52,110,.14);color:#3f3656}
+html[data-theme="day"] .stage-hint{background:rgba(255,255,255,.78);border-color:var(--stroke);color:var(--muted)}
+html[data-theme="day"] .weather-chip{color:#3f3656}
+html[data-theme="day"] .weather-chip:hover{background:#fff;border-color:var(--stroke-2)}
+html[data-theme="day"] .blabel-in{background:rgba(255,255,255,.95);border-color:rgba(74,52,110,.16);box-shadow:0 8px 22px -12px rgba(60,44,96,.4), inset 0 1px 0 #fff}
+html[data-theme="day"] .blabel b{color:#2f2842}
+html[data-theme="day"] .blabel:hover .blabel-in{border-color:rgba(214,102,159,.55)}
+html[data-theme="day"] .blabel-stem{background:linear-gradient(180deg,rgba(74,52,110,.35),transparent)}
+html[data-theme="day"] .loader{background:radial-gradient(120% 90% at 50% 30%,#f6f8ff,#eef0fb 70%)}
+html[data-theme="day"] .loader-err{color:#8f2f2f;background:rgba(220,100,100,.1);border-color:rgba(220,100,100,.3)}
+html[data-theme="day"] .card{background:linear-gradient(180deg,#fff,#fbf9ff);border-color:var(--stroke)}
+html[data-theme="day"] .pill-num{background:rgba(74,52,110,.06)}
+html[data-theme="day"] .pomo-card{background:linear-gradient(170deg,#fff5fb,#fdf2ff 55%,#f6f2ff)}
+html[data-theme="day"] .pomo-ears::before,html[data-theme="day"] .pomo-ears::after{background:linear-gradient(180deg,#f9e7f6,#f2e2f8);border-color:rgba(74,52,110,.14);box-shadow:inset 0 2px 0 #fff}
+html[data-theme="day"] .pomo-title{color:#7a3f60}
+html[data-theme="day"] .pomo-title .q{background:rgba(74,52,110,.1)}
+html[data-theme="day"] .pomo-gear:hover{color:#2f2842;background:rgba(74,52,110,.08)}
+html[data-theme="day"] .pomo-mode{background:rgba(74,52,110,.07)}
+html[data-theme="day"] .pomo-time{background:linear-gradient(180deg,#3a3054,#6b5a92 70%,#8f7cc4);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 14px rgba(180,150,220,.35))}
+html[data-theme="day"] .pomo-ring{background:rgba(74,52,110,.14)}
+html[data-theme="day"] .pomo-presets button{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .pomo-presets button:hover{color:#2f2842;background:#f7f4ff}
+html[data-theme="day"] .pomo-presets button.on{background:rgba(238,157,196,.22);color:#8a4a72;border-color:rgba(238,157,196,.55)}
+html[data-theme="day"] .pomo-foot b{color:#8a4a72}
+html[data-theme="day"] .pomo-foot b span{color:#8a4a72}
+html[data-theme="day"] .q-item:hover{background:rgba(74,52,110,.05)}
+html[data-theme="day"] .q-check{background:#fff;border-color:rgba(74,52,110,.26)}
+html[data-theme="day"] .q-item.done .q-txt{text-decoration-color:rgba(110,95,140,.5)}
+html[data-theme="day"] .news-card{background:linear-gradient(160deg,#fff8fd,#f7f4ff)}
+html[data-theme="day"] .news-avatar{background:linear-gradient(150deg,#e9defc,#ffe9f4);box-shadow:0 0 0 2px #fff}
+html[data-theme="day"] .news-text{color:#4a4260}
+html[data-theme="day"] .news-text b{color:#2f2842}
+html[data-theme="day"] .news-cta{background:rgba(238,157,196,.18);border-color:rgba(214,102,159,.35);color:#a24d78}
+html[data-theme="day"] .news-cta:hover{background:rgba(238,157,196,.3)}
+html[data-theme="day"] .news-hd .x:hover{color:#2f2842;background:rgba(74,52,110,.08)}
+html[data-theme="day"] .qb:hover{color:#2f2842;border-color:var(--stroke-2);background:#fff}
+html[data-theme="day"] .lofi{background:rgba(255,255,255,.93);border-color:rgba(74,52,110,.14);box-shadow:0 14px 32px -18px rgba(60,44,96,.45)}
+html[data-theme="day"] .lofi-art{background:linear-gradient(150deg,#efe6ff,#ffe9f4)}
+html[data-theme="day"] .lofi-art::after{border-color:rgba(74,52,110,.14)}
+html[data-theme="day"] .lofi .pbtn:hover{color:#2f2842;background:rgba(74,52,110,.08)}
+html[data-theme="day"] .modal-bg{background:rgba(60,44,96,.32)}
+html[data-theme="day"] .modal{background:linear-gradient(170deg,#fff,#fbfaff);box-shadow:0 40px 90px -34px rgba(50,36,80,.45), inset 0 1px 0 #fff}
+html[data-theme="day"] .modal-hd .micon{background:linear-gradient(160deg,#ffe9f4,#efe6ff);border-color:rgba(74,52,110,.14)}
+html[data-theme="day"] .modal-x:hover{background:rgba(74,52,110,.08);color:#2f2842}
+html[data-theme="day"] .modal-ft{background:rgba(74,52,110,.04)}
+html[data-theme="day"] .btn{background:#fff;border-color:rgba(74,52,110,.2);color:#3f3656;box-shadow:0 1px 2px rgba(74,52,110,.06)}
+html[data-theme="day"] .btn:hover{background:#f7f4ff}
+html[data-theme="day"] .btn.ghost{background:transparent;box-shadow:none}
+html[data-theme="day"] .btn.danger{color:#b3453f;border-color:rgba(200,80,80,.32)}
+html[data-theme="day"] .btn.primary{background:linear-gradient(180deg,#f9d3e5,#e9a8c8);color:#4a2a44}
+html[data-theme="day"] .btn.mint{background:linear-gradient(180deg,#c7f0de,#8ad9b9);color:#194a3a}
+html[data-theme="day"] .sec-title{color:#3f3656}
+html[data-theme="day"] .sec-title .n{background:rgba(74,52,110,.07);color:var(--muted)}
+html[data-theme="day"] .toast{background:#fff;color:#2f2842;border-color:rgba(74,52,110,.18);box-shadow:0 16px 34px -18px rgba(60,44,96,.45)}
+html[data-theme="day"] .toast.good{color:#1f6b52;border-color:rgba(60,150,120,.45)}
+html[data-theme="day"] .toast.gold{color:#8a5a22;border-color:rgba(210,160,90,.5)}
+html[data-theme="day"] .toast-undo{color:#8a5a22;background:rgba(255,217,163,.34);border-color:rgba(210,160,90,.5)}
+html[data-theme="day"] .levelup{background:radial-gradient(circle at 50% 50%,rgba(255,240,250,.65),rgba(238,236,250,.92))}
+html[data-theme="day"] .levelup-card h2{background:linear-gradient(100deg,#6f59ab,#d4669c 45%,#c08b3c 85%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 20px rgba(200,160,220,.35))}
+html[data-theme="day"] .levelup-card p{color:#4a4260}
+html[data-theme="day"] .levelup-lv{background:rgba(255,217,163,.38);border-color:rgba(210,160,90,.5);color:#7a4a12}
+html[data-theme="day"] .big-quest{background:#fff;border-color:var(--stroke);box-shadow:0 1px 2px rgba(74,52,110,.05)}
+html[data-theme="day"] .big-quest:hover{background:#fbf8ff;border-color:var(--stroke-2)}
+html[data-theme="day"] .q-del{color:#8d85a3;background:rgba(74,52,110,.05)}
+html[data-theme="day"] .chip{background:rgba(74,52,110,.07);color:var(--muted)}
+html[data-theme="day"] .chip.gold{background:rgba(255,200,120,.3);color:#8a5a22}
+html[data-theme="day"] .chip.gem{background:rgba(240,150,190,.24);color:#a2446f}
+html[data-theme="day"] .chip.mint,html[data-theme="day"] .chip.auto{background:rgba(60,170,130,.18);color:#1f7a5c}
+html[data-theme="day"] .chip.lav{background:rgba(143,124,196,.18);color:#5d4a92}
+html[data-theme="day"] .chip.sky{background:rgba(120,170,230,.2);color:#3f6ea8}
+html[data-theme="day"] .q-tag.auto{background:rgba(60,170,130,.16);color:#1f7a5c}
+html[data-theme="day"] .q-tag.crover{background:rgba(143,124,196,.18);color:#5d4a92}
+html[data-theme="day"] .fs{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .week-dots i{background:rgba(74,52,110,.09)}
+html[data-theme="day"] .tabs{background:rgba(74,52,110,.06)}
+html[data-theme="day"] .r-item:hover{background:rgba(74,52,110,.05)}
+html[data-theme="day"] .r-bar{background:rgba(74,52,110,.14)}
+html[data-theme="day"] .resume-group h4{color:#3f3656}
+html[data-theme="day"] .job{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .job:hover{background:#fbf8ff}
+html[data-theme="day"] .job-ic{background:linear-gradient(160deg,#fff3dc,#ffe9f4)}
+html[data-theme="day"] .job-sel,html[data-theme="day"] .job-memo{background:#fff;color:#3f3656;border-color:var(--stroke-2)}
+html[data-theme="day"] .job-sel.s-applied,html[data-theme="day"] .job-sel.s-interview,html[data-theme="day"] .job-sel.s-pass{color:#8a5a22;border-color:rgba(210,160,90,.5)}
+html[data-theme="day"] .topic-li:hover{background:rgba(74,52,110,.05);color:#2f2842}
+html[data-theme="day"] .topic-li.on{background:rgba(143,124,196,.16);border-color:rgba(143,124,196,.38);color:#3f3656}
+html[data-theme="day"] .topic-li .step-lbl{color:#5d4a92;background:rgba(143,124,196,.16)}
+html[data-theme="day"] .note-box{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .note-p{color:#4a4260}
+html[data-theme="day"] .note-p b{color:#2f2842}
+html[data-theme="day"] .note-p code{background:rgba(143,124,196,.16);color:#5d4a92}
+html[data-theme="day"] .quiz-opt{background:#fff;border-color:rgba(74,52,110,.18);color:#3f3656}
+html[data-theme="day"] .quiz-opt:hover:not(.locked){background:#faf7ff;border-color:var(--stroke-2)}
+html[data-theme="day"] .quiz-opt .ltr{background:rgba(74,52,110,.08);color:#6f6788}
+html[data-theme="day"] .quiz-opt.right{background:rgba(60,180,140,.14);border-color:rgba(60,180,140,.5);color:#17654c}
+html[data-theme="day"] .quiz-opt.wrong{background:rgba(220,100,100,.12);border-color:rgba(220,100,100,.42);color:#8f2f2f}
+html[data-theme="day"] .quiz-exp{color:#5d4a92;background:rgba(143,124,196,.12);border-left-color:rgba(143,124,196,.5)}
+html[data-theme="day"] .step-goal{color:#7a4a12;background:rgba(255,217,163,.3);border-color:rgba(210,160,90,.45)}
+html[data-theme="day"] .step-nav button{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .step-nav button:hover:not(:disabled){background:#f7f4ff;color:#2f2842}
+html[data-theme="day"] .shop-item{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .shop-item:hover{background:#fbf8ff}
+html[data-theme="day"] .shop-buy{background:rgba(255,217,163,.34);border-color:rgba(210,160,90,.48);color:#7a4a12}
+html[data-theme="day"] .shop-buy.owned,html[data-theme="day"] .shop-buy.on{background:rgba(60,180,140,.16);border-color:rgba(60,180,140,.42);color:#17654c}
+html[data-theme="day"] .shop-buy.placed{background:rgba(143,124,196,.18);border-color:rgba(143,124,196,.45);color:#5d4a92}
+html[data-theme="day"] .rep-cell{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .rep-mini{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .rep-mini b{color:#2f2842}
+html[data-theme="day"] .rep-day{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .rep-day .tm{color:#2f2842}
+html[data-theme="day"] .rep-day.zero .tm{color:var(--muted-2)}
+html[data-theme="day"] .rep-today b{color:#8a5a22}
+html[data-theme="day"] .rep-streak b{color:#8a3a12}
+html[data-theme="day"] .rep-study-main b{color:#8a4a72}
+html[data-theme="day"] .bar-area{background:linear-gradient(180deg,rgba(74,52,110,.05),rgba(74,52,110,.09))}
+html[data-theme="day"] .badge{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .badge.on{background:linear-gradient(170deg,#fff8ec,#ffeef7);border-color:rgba(210,160,90,.45)}
+html[data-theme="day"] .badge.on b{color:#8a5a22}
+html[data-theme="day"] .badge.on span{color:#9a6a26}
+html[data-theme="day"] .amb-row{background:rgba(74,52,110,.04);border-color:var(--stroke)}
+html[data-theme="day"] .amb-seg button{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .amb-seg button:hover{color:#2f2842;background:#f7f4ff}
+html[data-theme="day"] .todo-add{background:rgba(74,52,110,.04);border-color:var(--stroke)}
+html[data-theme="day"] .todo-add .input{background:#fff}
+html[data-theme="day"] .todo-add .seg{background:rgba(74,52,110,.08)}
+html[data-theme="day"] .seg{background:rgba(74,52,110,.09)}
+html[data-theme="day"] .todo-item{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .todo-item:hover{background:#fbf8ff}
+html[data-theme="day"] .todo-prog-top b{color:#2f2842}
+html[data-theme="day"] .todo-bar{background:rgba(74,52,110,.14)}
+html[data-theme="day"] .t-item:hover{background:rgba(74,52,110,.05)}
+html[data-theme="day"] .wn-card{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .wn-hd b{color:#3f3656}
+html[data-theme="day"] .wn-step{background:rgba(143,124,196,.16);color:#5d4a92}
+html[data-theme="day"] .wn-day h4 .n{background:rgba(74,52,110,.07);color:#6f6788}
+html[data-theme="day"] .wn-a.bad{background:rgba(220,100,100,.12);color:#8f2f2f;border-left-color:rgba(200,80,80,.6)}
+html[data-theme="day"] .wn-a.good{background:rgba(60,180,140,.12);color:#17654c;border-left-color:rgba(60,180,140,.6)}
+html[data-theme="day"] .wn-ex{color:#5d4a92;background:rgba(143,124,196,.1)}
+html[data-theme="day"] .tabn{background:rgba(200,70,70,.16);color:#a13c3c}
+html[data-theme="day"] .lab-prog .pbar{background:rgba(74,52,110,.14)}
+html[data-theme="day"] .sync-dot{box-shadow:0 0 0 2px #fff}
+html[data-theme="day"] .sync-btn.on .sync-dot{box-shadow:0 0 0 2px #fff,0 0 8px rgba(60,180,140,.9)}
+html[data-theme="day"] .sync-btn.err .sync-dot{box-shadow:0 0 0 2px #fff,0 0 8px rgba(220,90,90,.9)}
+html[data-theme="day"] .sync-hist{background:rgba(74,52,110,.045);border-color:rgba(143,124,196,.3)}
+html[data-theme="day"] .sh-hd b{color:#3f3656}
+html[data-theme="day"] .sh-when{color:#4a4260}
+html[data-theme="day"] .sh-prev{color:#2f2842}
+html[data-theme="day"] .deploy-box{background:rgba(74,52,110,.03);border-color:var(--stroke)}
+html[data-theme="day"] .deploy-box summary{color:#3f3656}
+html[data-theme="day"] .deploy-box ol{color:#5d4a92}
+html[data-theme="day"] .deploy-box code{background:rgba(74,52,110,.08)}
+html[data-theme="day"] .input{background:#fff;border-color:rgba(74,52,110,.2);color:#2f2842}
+html[data-theme="day"] .input:focus{background:#fff;border-color:rgba(214,102,159,.55);box-shadow:0 0 0 3px rgba(214,102,159,.12)}
+html[data-theme="day"] .tg{background:rgba(74,52,110,.18);border-color:rgba(74,52,110,.14)}
+html[data-theme="day"] .tg i{box-shadow:0 2px 5px rgba(74,52,110,.3)}
+html[data-theme="day"] .ckrow{background:#fff;border-color:var(--stroke);color:#6f6788}
+html[data-theme="day"] .ckrow b{color:#2f2842}
+html[data-theme="day"] .ckrow input{background:#fff;border-color:rgba(74,52,110,.3)}
+html[data-theme="day"] .hint-box{background:rgba(143,124,196,.1);border-color:rgba(143,124,196,.26);color:#4a4260}
+html[data-theme="day"] .hint-box b{color:#2f2842}
+html[data-theme="day"] .hint-box code{background:rgba(74,52,110,.07);color:#4a3f6b}
+html[data-theme="day"] .hint-box pre.code{background:rgba(74,52,110,.06);color:#4a3f6b;border-color:rgba(74,52,110,.1)}
+html[data-theme="day"] .hist-day{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .hist-day-hd b{color:#3f3656}
+html[data-theme="day"] .hist-t{color:#2f2842}
+html[data-theme="day"] .iv-card{background:linear-gradient(180deg,#fff,#fdfbff);border-color:var(--stroke)}
+html[data-theme="day"] .iv-card.done{background:linear-gradient(180deg,rgba(60,180,140,.09),#fff);border-color:rgba(60,180,140,.4)}
+html[data-theme="day"] .iv-f{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .iv-f:hover{background:#f7f4ff;color:#2f2842}
+html[data-theme="day"] .iv-f.on{background:rgba(143,124,196,.18);color:#4a3f78;border-color:rgba(143,124,196,.45)}
+html[data-theme="day"] .iv-tips{color:#4a4260;background:rgba(143,124,196,.1);border-color:rgba(143,124,196,.22)}
+html[data-theme="day"] .iv-bar{background:rgba(74,52,110,.1)}
+html[data-theme="day"] .iv-count{color:#8a5a22}
+html[data-theme="day"] .wx-seg button{background:#fff;border-color:var(--stroke)}
+html[data-theme="day"] .wx-seg button:hover{color:#2f2842;background:#f7f4ff}
+html[data-theme="day"] .wx-seg button.on{background:linear-gradient(180deg,#f8cfe2,#e9a8c8);color:#43263c;border-color:transparent}
+html[data-theme="day"] .amb-seg button.on{background:linear-gradient(180deg,#f8cfe2,#e9a8c8);color:#43263c;border-color:transparent}
+html[data-theme="day"] .seg button.on{background:linear-gradient(180deg,#f8cfe2,#e9a8c8);color:#43263c}
+html[data-theme="day"] .pomo-mode button.on{background:linear-gradient(180deg,#f8cfe2,#e9a8c8);color:#43263c}
+html[data-theme="day"] .tabs button.on{background:linear-gradient(180deg,#f8cfe2,#e9a8c8);color:#43263c}
+html[data-theme="day"] .iv-f.on{background:rgba(143,124,196,.2);color:#4a3f78;border-color:rgba(143,124,196,.45)}
+html[data-theme="day"] .rep-day.today{background:linear-gradient(90deg,#fff4e2,#ffeef7);border-color:rgba(210,160,90,.45)}
+html[data-theme="day"] .bar-col.today .bar-area{box-shadow:inset 0 0 0 1px rgba(210,160,90,.3)}
+html[data-theme="day"] .big-ring svg circle:first-of-type{stroke:rgba(74,52,110,.16)}
+html[data-theme="day"] .big-ring .t b{color:#3a3054}
+html[data-theme="day"] .sync-btn.on{color:#1f8a66}
+html[data-theme="day"] .sync-btn.err{color:#b3453f}
+html[data-theme="day"] .tabn.zero{background:rgba(74,52,110,.1);color:#8d85a3}
+html[data-theme="day"] .q-item.done .q-txt{color:#8d85a3}
+html[data-theme="day"] .quest-empty{color:#8d85a3}
+html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 20%, #d8efff 0%, #eaf6ff 55%, #fff1e4 100%)}
 </style>
+<script>
+/* 어두운 화면이 먼저 번쩍였다가 밝아지는 걸 막기 위해 그리기 전에 테마부터 정해 둔다 */
+(function () {
+  try {
+    var m = localStorage.getItem('yongjune.theme') || 'auto';
+    if (m !== 'day' && m !== 'night' && m !== 'auto') m = 'auto';
+    var h = new Date().getHours();
+    var day = m === 'day' || (m === 'auto' && h >= 6 && h < 18);
+    document.documentElement.setAttribute('data-theme', day ? 'day' : 'night');
+    document.documentElement.setAttribute('data-theme-mode', m);
+    var mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', day ? '#eef4fb' : '#171227');
+  } catch (e) { }
+})();
+</script>
 </head>
 <body>
 <div class="app">
@@ -1224,6 +1480,9 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
       </button>
       <button class="icon-btn" id="btnSoundHud" title="사운드 켜기/끄기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>
+      </button>
+      <button class="icon-btn theme-btn" id="btnThemeHud" title="테마: 자동(시간대) · 눌러서 바꾸기">
+        <span class="theme-em" id="themeEm">🌗</span>
       </button>
       <button class="icon-btn" id="btnSettingsHud" title="설정">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>
@@ -1711,6 +1970,14 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
       <div class="switch">
         <div><b>퀘스트 알림</b><span>매일 오전 7시 (크로버가 전달)</span></div>
         <div class="tg on" id="setNotif"><i></i></div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec-title">🌗 화면 테마 <span class="n" id="themeModeBadge">🌗 자동 · 시간대</span></div>
+      <p class="muted" style="margin-bottom:10px">밤(18:00~05:59)에는 마을이 어두운 밤으로 바뀝니다. 밤에도 밝게 보려면 <b>☀️ 밝게</b>를 골라 두세요. 상단의 ☀️/🌙 버튼으로도 바로 바꿀 수 있어요.</p>
+      <div class="wx-seg" id="setThemeSeg">
+        <button data-theme="auto">🌗 자동</button>
+        <button data-theme="day">☀️ 밝게</button>
+        <button data-theme="night">🌙 밤</button>
       </div>
       <div class="divider"></div>
       <div class="sec-title">🌦️ 마을 날씨 <span class="n" id="wxModeBadge">자동 · 서울</span></div>
@@ -2365,6 +2632,8 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
     todos: [], wrongNotes: [],
     note: '', newsClosed: '',
     seenWelcome: false, importedAt: '', updatedAt: 0,
+    // 🗑️ 의도적인 '기록 초기화'를 한 시각 — 동기화가 옛 기록을 도로 살려내지 않게 하는 표시
+    resetAt: 0,
     sound: true, notif: true
   };
   var S = load();
@@ -2900,14 +3169,76 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
     $('#pomoCycle').textContent = S.sessionsToday >= 4 ? '🎉 오늘 목표 달성!' : '오늘 목표 4세트 · ' + Math.min(S.sessionsToday, 4) + '/4';
     var rd = $('#railQDot');
     if (rd) rd.style.display = (done < tot) ? '' : 'none';
-    $('#townChip').textContent = S.townName + ' · ' + (isNight() ? '저녁 산책 중' : '낮 산책 중');
+    $('#townChip').textContent = themeChipText();
     if (window.TownScene && TownScene.setName) TownScene.setName(S.charName);
   }
-  function isNight() { var h = new Date().getHours(); return h >= 18 || h < 6; }
+  /* ---------- 🌗 화면 테마: 자동(시간대) · ☀️ 밝게 · 🌙 밤 ----------
+     기기마다 따로 고르는 설정이라 기록(S)이 아니라 localStorage에 따로 저장한다.
+     그래서 기록 초기화·동기화와 엉키지 않고, 새로고침해도 그대로 유지된다. */
+  var THEME_KEY = 'yongjune.theme';
+  var THEME_MODES = ['auto', 'day', 'night'];
+  function themeMode() {
+    var m = 'auto';
+    try { m = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) { }
+    return THEME_MODES.indexOf(m) < 0 ? 'auto' : m;
+  }
+  function isNightClock() { var h = new Date().getHours(); return h >= 18 || h < 6; }
+  function isNight() {
+    var m = themeMode();
+    if (m === 'day') return false;
+    if (m === 'night') return true;
+    return isNightClock();
+  }
+  function themeChipText() { return S.townName + ' · ' + (isNight() ? '저녁 산책 중' : '낮 산책 중'); }
+  function paintThemeUI() {
+    var mode = themeMode(), day = !isNight();
+    var em = document.getElementById('themeEm');
+    if (em) em.textContent = mode === 'day' ? '☀️' : mode === 'night' ? '🌙' : '🌗';
+    var btn = document.getElementById('btnThemeHud');
+    if (btn) {
+      btn.classList.toggle('on', mode !== 'auto');
+      btn.title = '테마: ' + (mode === 'day' ? '☀️ 밝게 고정' : mode === 'night' ? '🌙 밤 고정' : '🌗 자동(시간대)') +
+        ' · 눌러서 바꾸기';
+    }
+    var badge = document.getElementById('themeModeBadge');
+    if (badge) badge.textContent = mode === 'day' ? '☀️ 밝게 고정' : mode === 'night' ? '🌙 밤 고정' : '🌗 자동 · 시간대';
+    var seg = document.getElementById('setThemeSeg');
+    if (seg) Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', (b.getAttribute('data-theme') || '') === mode);
+    });
+    var chip = document.getElementById('townChip');
+    if (chip && S.townName) chip.textContent = themeChipText();
+  }
+  function applyTheme(instant) {
+    var mode = themeMode(), day = !isNight();
+    var root = document.documentElement;
+    root.setAttribute('data-theme', day ? 'day' : 'night');
+    root.setAttribute('data-theme-mode', mode);
+    var mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', day ? '#eef4fb' : '#171227');
+    // 3D 마을도 같은 하늘·조명으로 맞춘다 (3D가 아직 안 떴으면 준비되는 대로 적용된다)
+    if (window.TownScene && TownScene.setThemeMode) {
+      try { TownScene.setThemeMode(mode, !!instant); } catch (e) { }
+    }
+    paintThemeUI();
+  }
+  function setThemeMode(mode) {
+    if (THEME_MODES.indexOf(mode) < 0) mode = 'auto';
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) { }
+    applyTheme(false);
+    if (document.getElementById('mSettings') && document.getElementById('mSettings').style.display !== 'none') renderSettings();
+    toast(mode === 'day' ? '☀️ 항상 밝은 화면으로 바꿨어요'
+      : mode === 'night' ? '🌙 밤 화면으로 고정했어요'
+        : '🌗 시간대에 따라 낮·밤이 바뀌어요', 'good', 2200);
+  }
+  function cycleTheme() {
+    var order = { auto: 'day', day: 'night', night: 'auto' };
+    setThemeMode(order[themeMode()] || 'day');
+  }
   // 3D 마을이 스스로 낮/밤을 바꾸면(06시·18시) 상태 칩도 같이 바뀐다
   window.addEventListener('town:daynight', function () {
     var c = document.getElementById('townChip');
-    if (c) c.textContent = S.townName + ' · ' + (isNight() ? '저녁 산책 중' : '낮 산책 중');
+    if (c) c.textContent = themeChipText();
   });
 
   function paintClock() {
@@ -4118,8 +4449,8 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
             '<b>' + esc(w.topicTitle) + '</b>' +
             '<button class="wn-x" data-wn-del="' + esc(w.key) + '" title="복습 완료로 지우기">✕</button></div>' +
             '<p class="wn-q">Q. ' + esc(w.q) + '</p>' +
-            '<div class="wn-a bad"><span class="lbl">내 답</span>✗ ' + letter(w.chosen) + '. ' + esc(w.options[w.chosen] || '') + '</div>' +
-            '<div class="wn-a good"><span class="lbl">정답</span>⭕ ' + letter(w.answer) + '. ' + esc(w.options[w.answer] || '') + '</div>' +
+            '<div class="wn-a bad"><span class="lbl">내 답</span>✗ ' + letter(w.chosen) + '. ' + esc((w.options || [])[w.chosen] || '') + '</div>' +
+            '<div class="wn-a good"><span class="lbl">정답</span>⭕ ' + letter(w.answer) + '. ' + esc((w.options || [])[w.answer] || '') + '</div>' +
             '<div class="wn-ex">💡 ' + esc(w.ex) + '</div>' +
             '</div>';
         }).join('') + '</div>';
@@ -4499,7 +4830,7 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
     'totalQuests', 'totalFocusMin', 'questsDate', 'quests', 'focusDate', 'focusMinToday', 'sessionsToday', 'sessionLog',
     'quiz', 'resume', 'owned', 'shop', 'jobStatus', 'dailyStats', 'dailySeeded', 'badges', 'streakDate', 'streakBest',
     'customJobs', 'customTopics', 'todos', 'wrongNotes', 'note', 'newsClosed', 'seenWelcome', 'sound', 'notif',
-    'questHistory', 'questDel', 'labTopic', 'allClearDate', 'allClearCoins', 'interviewNotes'];
+    'questHistory', 'questDel', 'labTopic', 'allClearDate', 'allClearCoins', 'interviewNotes', 'resetAt'];
   function buildPayload() {
     var data = {};
     SYNC_FIELDS.forEach(function (k) { if (S[k] !== undefined) data[k] = S[k]; });
@@ -4763,6 +5094,23 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
   }
 
   /* ---------- merge: 기록은 합치고, 진행 수치는 마지막에 저장한 쪽을 따라요 ---------- */
+  /* 다른 기기가 의도적으로 초기화한 기록을 받았을 때: 내 것을 섞지 않고 그 초기화 상태로 깔끔하게 바꾼다 */
+  function resetLocalFromRemote(d, rT) {
+    var fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    Object.keys(d || {}).forEach(function (k) {
+      if (d[k] !== undefined && d[k] !== null) fresh[k] = JSON.parse(JSON.stringify(d[k]));
+    });
+    fresh.resetAt = (d && d.resetAt) || Date.now();
+    fresh.updatedAt = rT || (d && d.updatedAt) || Date.now();
+    // 소리·알림은 기기마다 따로 고르는 설정이라 그대로 둔다
+    var keep = { sound: S.sound, notif: S.notif, weatherMock: S.weatherMock };
+    Object.keys(S).forEach(function (k) { delete S[k]; });
+    Object.keys(fresh).forEach(function (k) { S[k] = fresh[k]; });
+    Object.keys(keep).forEach(function (k) { if (keep[k] !== undefined) S[k] = keep[k]; });
+    if (!S.questDel || typeof S.questDel !== 'object' || Array.isArray(S.questDel)) S.questDel = {};
+    ensureShop();
+    return true;
+  }
   function mergePayload(remote, forceRemote) {
     if (!remote || !remote.data) return false;
     var d = remote.data, changed = false;
@@ -4771,12 +5119,19 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
     // (새 기기에서 저장이 한 번만 일어나도 updatedAt이 최신이 되어, 진행된 다른 기기 기록을 영영 못 받아오던 문제)
     var localFresh = (S.level || 1) <= 1 && (S.exp || 0) === 0 && (S.totalQuests || 0) === 0 && (S.totalFocusMin || 0) === 0;
     var remoteAhead = (d.level || 1) > 1 || (d.exp || 0) > 0 || (d.totalQuests || 0) > 0 || (d.totalFocusMin || 0) > 0;
-    var rescue = (forceRemote !== true) && localFresh && remoteAhead;
+    /* 🗑️ 의도적인 기록 초기화(resetAt)
+       - 다른 기기가 '내 초기화보다 더 최근에' 초기화했다면 그 초기화를 그대로 따른다.
+       - 이 기기가 초기화한 뒤에 도착한, 초기화 표시가 없거나 더 오래된 기록은 절대 되살리지 않는다. */
+    var resetLocal = S.resetAt || 0, resetRemote = d.resetAt || 0;
+    var remoteResetWins = (forceRemote !== true) && resetRemote > 0 && resetRemote > resetLocal;
+    var afterLocalReset = resetLocal > 0 && resetRemote < resetLocal;
+    if (remoteResetWins) return resetLocalFromRemote(d, rT);
+    var rescue = (forceRemote !== true) && localFresh && remoteAhead && !afterLocalReset;
     // 반대쪽도 같이 막는다: 진행된 기록이 상대의 빈 기록(Lv.1 · 경험치 0)에 의해 되돌아가지 않게
     var remoteFresh = (d.level || 1) <= 1 && (d.exp || 0) === 0 && (d.totalQuests || 0) === 0 && (d.totalFocusMin || 0) === 0;
     var firewall = (forceRemote !== true) && !localFresh && remoteFresh;
     // ⬇️ 다른 기기 기록 불러오기(forceRemote)는 저장 시각과 상관없이 상대 기록을 그대로 받는다
-    var pick = forceRemote === true || (rT > lT && !firewall) || rescue;
+    var pick = forceRemote === true || (rT > lT && !firewall && !afterLocalReset) || rescue;
     var takeQuests = forceRemote === true || (rescue && !firewall);
     ['townName', 'charName', 'level', 'exp', 'coins', 'gems', 'streak', 'totalQuests', 'totalFocusMin',
       'focusDate', 'focusMinToday', 'sessionsToday', 'lastVisit', 'lastActive', 'seenWelcome', 'sound', 'notif', 'note', 'newsClosed',
@@ -5098,6 +5453,10 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
         toast('🔄 다른 기기에서 바뀐 기록을 가져왔어요', 'good', 2400);
         return pushGist(SY.gistId);
       }
+      // 🗑️ 초기화를 아직 서버에 못 올렸다면 지금 올린다 (옛 기록이 Gist에 남아 있지 않게)
+      if (S.resetAt && (SY.pushedAt || 0) < S.resetAt) return pushGist(SY.gistId);
+      // 내가 초기화한 뒤에 다른 기기가 (초기화 전의) 옛 기록을 올려두었다면, 초기화 상태를 다시 올려 서로 맞춘다
+      if (S.resetAt && ((remote.data && remote.data.resetAt) || 0) < S.resetAt) return pushGist(SY.gistId);
       // 상대 Gist 가 아직 아무것도 못 한 빈 기록(Lv.1)인데 내 기록은 진행됐다면,
       // 내 기록을 다시 올려 상대 기기도 살린다 (빈 기록이 올라와 진도가 가려지는 경우 복구)
       var rd = remote.data || {};
@@ -5108,6 +5467,37 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
     }).catch(function (err) {
       setSyncState('error', err && err.message ? err.message : '알 수 없는 오류');
     }).then(function () { syncBusy = false; paintSyncUI(); });
+  }
+  /* ---------- 🗑️ 기록 초기화 (동기화까지 함께) ---------- */
+  function doResetAll() {
+    var now = Date.now();
+    var fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    fresh.resetAt = now;            // 의도적인 초기화 표시 — 이보다 오래된 기록은 되살아나지 않는다
+    fresh.updatedAt = now;
+    fresh.seenWelcome = true;
+    // 소리·알림·날씨 미리보기는 기기마다 따로 고르는 설정이라 그대로 둔다
+    fresh.sound = S.sound; fresh.notif = S.notif; fresh.weatherMock = S.weatherMock;
+    Object.keys(S).forEach(function (k) { delete S[k]; });
+    Object.keys(fresh).forEach(function (k) { S[k] = fresh[k]; });
+    if (!S.questDel || typeof S.questDel !== 'object' || Array.isArray(S.questDel)) S.questDel = {};
+    ensureShop();
+    try { localStorage.setItem(D.STORE_KEY, JSON.stringify(S)); } catch (e) { }
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+    dirty = false;
+    if (!SY.token) { location.reload(); return; }
+    // merge 없이 초기화 상태를 Gist에 먼저 올린다.
+    // 실패해도 resetAt이 로컬에 남아 있어, 다음 동기화 때 옛 기록이 되살아나지 않고 이 상태가 다시 올라간다.
+    setSyncState('syncing');
+    toast('🗑 기록을 비우는 중…', '', 1600);
+    ensureGist().then(function (id) { return pushGist(id); }).then(function () {
+      SY.lastSync = Date.now(); saveSync(); setSyncState('ok');
+      location.reload();
+    }).catch(function (e) {
+      SY.pushedAt = 0; saveSync();   // 아직 못 올림 → 새로고침 뒤 pullQuiet가 다시 올린다
+      setSyncState('error', e && e.message ? e.message : '서버 저장 실패');
+      toast('기록은 초기화됐어요 · 서버 저장은 다시 시도할게요', '', 3200);
+      setTimeout(function () { location.reload(); }, 1000);
+    });
   }
   function queueSync() {
     if (applyingRemote) return;
@@ -5194,6 +5584,7 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
     var wm = S.weatherMock || '';
     $$('#setWeatherSeg button').forEach(function (b) { b.classList.toggle('on', (b.dataset.wx || '') === wm); });
     paintWeatherChip();
+    paintThemeUI();
   }
 
   /* ============================================================
@@ -5784,6 +6175,11 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
       if (S.sound) { Audio.ensure(); Audio.soft(); } else Audio.stopAmbient();
     });
     $('#setNotif').addEventListener('click', function () { S.notif = !S.notif; save(); renderSettings(); });
+    // 🌗 화면 테마 (자동 / ☀️ 밝게 / 🌙 밤) — 상단 아이콘은 누를 때마다 자동→밝게→밤
+    if ($('#btnThemeHud')) $('#btnThemeHud').addEventListener('click', cycleTheme);
+    $$('#setThemeSeg button').forEach(function (b) {
+      b.addEventListener('click', function () { setThemeMode(b.getAttribute('data-theme') || 'auto'); });
+    });
     // 🌦️ 날씨 미리보기 (자동 / 맑음 / 흐림 / 비 / 눈)
     $$('#setWeatherSeg button').forEach(function (b) {
       b.addEventListener('click', function () { setWeatherMock(b.dataset.wx || ''); });
@@ -5803,9 +6199,8 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
       toast('💾 기록을 백업했어요', 'good');
     });
     $('#btnReset').addEventListener('click', function () {
-      if (!confirm('정말 모든 기록을 지울까요?\n레벨·코인·퀘스트·투두·오답노트가 사라져요.\n(동기화를 켜 두었다면 비공개 Gist 기록도 다음 동기화 때 함께 비워져요)')) return;
-      try { localStorage.removeItem(D.STORE_KEY); } catch (e) { }
-      location.reload();
+      if (!confirm('정말 모든 기록을 지울까요?\n레벨·코인·퀘스트·투두·오답노트가 사라져요.\n(동기화를 켜 두었다면 비공개 Gist 기록도 함께 비워지고, 다른 기기도 빈 1일차로 맞춰져요)')) return;
+      doResetAll();
     });
 
     // levelup
@@ -5842,6 +6237,7 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
      BOOT
      ============================================================ */
   function boot() {
+    applyTheme(true);          // 저장해 둔 테마(자동/밝게/밤)부터 적용
     dailyRollover();
     paintHud();
     checkBadges(true);
@@ -5878,6 +6274,12 @@ textarea.input{resize:vertical;min-height:130px;line-height:1.6;font-family:ui-m
     window.addEventListener('focus', wakeSync);
     window.addEventListener('online', wakeSync);
     setInterval(paintSyncUI, 30000);
+    // 🌗 자동 모드에서 06시·18시를 넘기면 화면 테마도 함께 바뀐다
+    setInterval(function () {
+      if (themeMode() !== 'auto') return;
+      var want = isNightClock() ? 'night' : 'day';
+      if (document.documentElement.getAttribute('data-theme') !== want) applyTheme(false);
+    }, 30000);
     if (!S.seenWelcome) { S.seenWelcome = true; save(); }
     if (window.TownScene && TownScene.init) {
       try { TownScene.init($('#scene3d')); } catch (e) { console.error(e); }
@@ -5965,6 +6367,7 @@ window.TownScene = (function () {
   var waterTex = null, shimmerTex = null, shimmerMesh = null, skyMat = null;
   /* ---------- day / night state ---------- */
   var domeNight = null, domeDay = null, dayMix = 0, dayTarget = 0, manualDay = false, autoDayState = null, autoTimer = null, dayFade = null;
+  var themeForce = '';   // '' = 자동(시간대) · 'day' = 항상 밝게 · 'night' = 밤 고정
   var starsObj = null, waterMat = null, streakMesh = null, sunGrp = null, waterDayTex = null, waterTexIsDay = false;
   /* ---------- real weather (서울 · 비/눈/흐림) ---------- */
   var wxWant = 'clear', wxKind = 'clear', wxMix = 0, wxTarget = 0, wxReady = false, wxFade = null;
@@ -8698,7 +9101,9 @@ window.TownScene = (function () {
     if (wxDome) {
       wxDome.visible = wxMix > 0.004;
       var base = (WX_TINT[wxKind] && WX_TINT[wxKind].op) || 0.4;
-      wxDomeMat.opacity = base * wxMix * (0.55 + 0.45 * dayMix);
+      // 낮의 밝은 하늘에서는 '흐림·안개'의 회색 덮개를 옅게 (비·눈은 그대로, 밤도 그대로)
+      var daySoft = (wxKind === 'rain' || wxKind === 'snow') ? (0.7 + 0.3 * dayMix) : (1 - 0.62 * dayMix);
+      wxDomeMat.opacity = base * wxMix * daySoft;
       var l = 0.42 + 0.58 * dayMix;
       wxDomeMat.color.setRGB(l, l, l);
     }
@@ -8998,10 +9403,17 @@ window.TownScene = (function () {
     autoDayState = !!isDay;
     if (opts && opts.instant && ready) { dayMix = dayTarget; dayFade = null; applyDay(dayMix); }
     else if (ready) dayFade = { from: dayMix, to: dayTarget, t0: (window.performance && performance.now ? performance.now() : 0), dur: 900 };
+    else { dayMix = dayTarget; dayFade = null; }   // 3D가 아직 준비 전이면 곧바로 이 상태로 시작
     if (dayTarget === was) return;
     try {
       window.dispatchEvent(new CustomEvent('town:daynight', { detail: { isDay: !!isDay } }));
     } catch (e) { }
+  }
+  /* 🌗 화면 테마(자동/낮/밤)를 3D 마을에도 적용한다 — 밤에도 ☀️ 밝게를 골라 두면 3D가 낮으로 고정된다 */
+  function applyThemeMode(mode, instant) {
+    themeForce = (mode === 'day' || mode === 'night') ? mode : '';
+    if (!themeForce) { manualDay = false; setDayMode(localIsDay(), { auto: true, instant: !!instant && ready }); return; }
+    setDayMode(themeForce === 'day', { instant: !!instant && ready });
   }
 
   /* ---------- scene ---------- */
@@ -9830,8 +10242,8 @@ window.TownScene = (function () {
 
   function boot() {
     if (errored) errored = false;
-    // the town's own clock decides the mood before anything is drawn
-    setDayMode(localIsDay(), { auto: true });
+    // the town's own clock decides the mood before anything is drawn (밝게/밤을 골라 두었으면 그쪽으로)
+    applyThemeMode(themeForce || 'auto', false);
     loadThree(function (err) {
       if (err) { showError('Three.js를 CDN에서 받아오지 못했어요. (오프라인일 수 있어요)'); return; }
       THREE = window.THREE;
@@ -9905,6 +10317,8 @@ window.TownScene = (function () {
     },
     setName: function (n) { },
     setDayMode: function (isDay, instant) { setDayMode(isDay, instant ? { instant: true } : undefined); },
+    setThemeMode: function (mode, instant) { applyThemeMode(mode, instant); },
+    dayMode: function () { return { target: dayTarget, mix: dayMix, manual: manualDay, force: themeForce, ready: ready }; },
     setWeather: function (kind) {
       kind = String(kind || 'clear');
       if (['clear', 'cloud', 'fog', 'rain', 'snow'].indexOf(kind) < 0) kind = 'clear';
