@@ -5323,10 +5323,10 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
        - 진행도가 같으면(cmp === 0) 지금처럼 저장 시각을 따른다 → 상점 구매(코인·젬)도 정상적으로 동기화된다.
        다른 기기 기록 불러오기·이전 버전 복구(forceRemote)는 사용자가 직접 고른 것이므로 그대로 적용한다. */
     var pick;
+    var cmpProgress = forceRemote === true ? 0 : compareProgress(d, S);
     if (forceRemote === true) {
       pick = true;
     } else {
-      var cmpProgress = compareProgress(d, S);
       // 다른 기기가 🕰️ 이전 버전으로 복구한 기록(resetKind='restore')은 진행도가 낮아 보여도 받아들인다
       var remoteRestoreWins = d.resetKind === 'restore' && resetRemote > 0 && resetRemote > resetLocal &&
         ((SY.pushedAt || 0) < resetRemote || localFresh);
@@ -5338,7 +5338,13 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
         pick = (rT > lT && !firewall && !afterLocalReset) || rescue;
       }
     }
-    var takeQuests = forceRemote === true || (rescue && !firewall);
+    /* 상대가 진행도에서 명백히 앞선 경우(레벨·경험치·완료 퀘스트·집중 시간이 모두 내 이상)에는
+       상대 기기의 퀘스트 목록과 날짜도 그대로 신뢰한다.
+       — 자정을 넘긴 폰이 먼저 dailyRollover 로 어제 미완료 퀘스트를 #k0 으로 이월해 둔 뒤 PC 기록을 받으면,
+         ID·날짜가 어긋나 PC 에서 완료한 퀘스트까지 '↩︎ 이월 · 미완료'로 되살아나던 문제를 막는다.
+       (경험치는 받아오면서 퀘스트 완료 표시만 안 받아오면 진행 수치와 화면이 서로 어긋난다) */
+    var progressAhead = forceRemote !== true && pick && cmpProgress > 0 && !afterLocalReset && !firewall;
+    var takeQuests = forceRemote === true || (rescue && !firewall) || progressAhead;
     ['townName', 'charName', 'level', 'exp', 'coins', 'gems', 'streak', 'totalQuests', 'totalFocusMin',
       'focusDate', 'focusMinToday', 'sessionsToday', 'lastVisit', 'lastActive', 'seenWelcome', 'sound', 'notif', 'note', 'newsClosed',
       'streakBest', 'streakDate', 'allClearDate', 'allClearCoins'
@@ -5369,28 +5375,39 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     } else if (forceRemote === true) {
       S.questDel = {};              // 그 시점 기록에 삭제 표시가 없으면 내 것도 그 시점을 따른다
     }
+    var tookRemoteQuests = false;
     if (d.quests && d.quests.length) {
       if (takeQuests) {
-        // 강제 적용 · 되살리기: 상대 기기의 퀘스트 목록을 진행도·체크 상태까지 그대로 받는다
+        // 강제 적용 · 되살리기 · 상대가 진행도에서 앞선 경우: 상대 기기의 퀘스트 목록을 진행도·체크 상태까지 그대로 받는다
         S.quests = d.quests.filter(function (q) { return q && q.title; }).map(cloneQuest);
         if (d.questsDate && d.questsDate !== S.questsDate) S.questsDate = d.questsDate;
         changed = true;
+        tookRemoteQuests = true;
       } else if (!S.quests || !S.quests.length) { S.quests = adoptQuests(d.quests, d.questsDate); S.questsDate = d.questsDate; changed = true; }
       else if (d.questsDate && d.questsDate !== S.questsDate) {
         if (pick) { S.quests = adoptQuests(d.quests, d.questsDate); S.questsDate = d.questsDate; changed = true; }
       } else {
-        var byId = {};
-        S.quests.forEach(function (q) { byId[q.id] = q; });
+        var byId = {}, byTitle = {};
+        S.quests.forEach(function (q) {
+          if (!q) return;
+          byId[q.id] = q;
+          if (q.title) byTitle[normTitle(q.title)] = q;
+        });
         d.quests.forEach(function (q) {
           if (!q || !q.id) return;
           var mine = byId[q.id];
+          /* 자정 이월은 기기마다 새 ID(YYYY-MM-DD#k0 …)를 붙이므로, 같은 퀘스트라도 ID 가 어긋난다.
+             ID 로 못 찾으면 제목으로 짝을 찾아야 완료한 퀘스트가 미완료로 남거나 목록이 중복되지 않는다. */
+          var byTitleOnly = false;
+          if (!mine && q.title) { mine = byTitle[normTitle(q.title)] || null; byTitleOnly = !!mine; }
           if (!mine) {
             // 지운 표시가 있는 퀘스트는 다시 넣지 않는다
             if (questGone(q)) return;
             S.quests.push(q); changed = true; return;
           }
           // 같은 id 로 퀘스트를 새로 다시 만든 경우(같은 날 팩을 다시 불러오기 등): 새로 만든 쪽 내용을 따른다
-          if (questAddedAt(q) > questAddedAt(mine) && q.title && q.title !== mine.title) {
+          // (제목으로 짝을 찾은 경우엔 다른 id 이므로 내용을 통째로 바꾸지 않는다 — 완료 상태만 합친다)
+          if (!byTitleOnly && questAddedAt(q) > questAddedAt(mine) && q.title && q.title !== mine.title) {
             var fresh = cloneQuest(q);
             Object.keys(mine).forEach(function (k) { delete mine[k]; });
             Object.keys(fresh).forEach(function (k) { mine[k] = fresh[k]; });
@@ -5405,6 +5422,7 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
           if (Boolean(q.done) !== Boolean(mine.done) && (rTs > lTs || (legacy && q.done && !mine.done))) {
             if (q.done) {
               mine.done = true; mine.doneAt = q.doneAt; mine.toggledAt = rTs;
+              mine.carried = false;                 // 끝낸 퀘스트에 '↩︎ 이월' 표시가 남지 않게
               mine.awardedExp = q.awardedExp || 0; mine.awardedCoins = q.awardedCoins || 0;
             } else {
               mine.done = false; delete mine.doneAt; mine.toggledAt = rTs;
@@ -5420,6 +5438,20 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     var qBefore = (S.quests || []).length;
     S.quests = (S.quests || []).filter(function (q) { return !questGone(q); });
     if (S.quests.length !== qBefore) changed = true;
+    /* 받아온 퀘스트 목록의 날짜가 지난 날이면 오늘로 넘긴다:
+       완료한 퀘스트는 그 날짜의 📜 지난 퀘스트 기록으로 넘기고, 끝내지 못한 퀘스트만 '↩︎ 이월'로 남긴다.
+       (오늘 이미 채운 집중 시간·세션은 dailyRollover 의 날짜 초기화에 지워지지 않게 돌려놓는다) */
+    if (tookRemoteQuests && S.questsDate && S.questsDate !== TODAY) {
+      var keepFocusToday = (S.focusDate === TODAY)
+        ? { min: S.focusMinToday || 0, sess: S.sessionsToday || 0 } : null;
+      dailyRollover();
+      if (keepFocusToday) {
+        S.focusDate = TODAY;
+        S.focusMinToday = keepFocusToday.min;
+        S.sessionsToday = keepFocusToday.sess;
+      }
+      changed = true;
+    }
     if (Array.isArray(d.questHistory)) {
       S.questHistory = S.questHistory || [];
       var hk = {};
