@@ -5211,6 +5211,18 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     ensureShop();
     return true;
   }
+  /* 진행 수치 비교: 레벨 → 경험치 → 완료 퀘스트 → 집중 시간 순으로 어느 쪽이 더 앞섰는지 본다.
+     (1 = a 가 더 앞섬, -1 = a 가 더 뒤짐, 0 = 같음)
+     코인·젬은 일부러 넣지 않는다 — 상점에서 사면 줄어드는 값이라, 진행도 비교에 넣으면
+     '구매한 기록이 옛 기록에 밀리는' 역전이 생긴다. 코인·젬은 진행도가 같을 때 저장 시각으로 맞춘다. */
+  function compareProgress(a, b) {
+    function step(x, y) { return x > y ? 1 : (x < y ? -1 : 0); }
+    function num(s, k, dft) { var v = s ? s[k] : 0; return v || dft; }
+    return step(num(a, 'level', 1), num(b, 'level', 1)) ||
+      step(num(a, 'exp', 0), num(b, 'exp', 0)) ||
+      step(num(a, 'totalQuests', 0), num(b, 'totalQuests', 0)) ||
+      step(num(a, 'totalFocusMin', 0), num(b, 'totalFocusMin', 0));
+  }
   function mergePayload(remote, forceRemote) {
     if (!remote || !remote.data) return false;
     var d = remote.data, changed = false;
@@ -5245,8 +5257,29 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
     // 반대쪽도 같이 막는다: 진행된 기록이 상대의 빈 기록(Lv.1 · 경험치 0)에 의해 되돌아가지 않게
     var remoteFresh = (d.level || 1) <= 1 && (d.exp || 0) === 0 && (d.totalQuests || 0) === 0 && (d.totalFocusMin || 0) === 0;
     var firewall = (forceRemote !== true) && !localFresh && remoteFresh;
-    // ⬇️ 다른 기기 기록 불러오기(forceRemote)는 저장 시각과 상관없이 상대 기록을 그대로 받는다
-    var pick = forceRemote === true || (rT > lT && !firewall && !afterLocalReset) || rescue;
+    /* 진행 수치(레벨·경험치·완료 퀘스트·집중 시간)는 '누가 더 앞섰는지'를 먼저 본다.
+       앱을 켜기만 해도 save() 가 S.updatedAt 을 지금으로 올리기 때문에, 저장 시각만 보면
+       이미 Lv.3 · 40 EXP 인 기기가 Lv.3 · 25 EXP 를 든 Gist(시각이 더 최신)를 받아 25 EXP 로 내려갔다.
+       - 상대가 더 뒤진 기록이면(cmp < 0) 절대 내려가지 않는다.
+       - 상대가 더 앞선 기록이면(cmp > 0) 내 저장 시각이 더 최신이어도 받아온다(내 기록이 옛 기록을 가리지 않게).
+       - 진행도가 같으면(cmp === 0) 지금처럼 저장 시각을 따른다 → 상점 구매(코인·젬)도 정상적으로 동기화된다.
+       다른 기기 기록 불러오기·이전 버전 복구(forceRemote)는 사용자가 직접 고른 것이므로 그대로 적용한다. */
+    var pick;
+    if (forceRemote === true) {
+      pick = true;
+    } else {
+      var cmpProgress = compareProgress(d, S);
+      // 다른 기기가 🕰️ 이전 버전으로 복구한 기록(resetKind='restore')은 진행도가 낮아 보여도 받아들인다
+      var remoteRestoreWins = d.resetKind === 'restore' && resetRemote > 0 && resetRemote > resetLocal &&
+        ((SY.pushedAt || 0) < resetRemote || localFresh);
+      if (cmpProgress < 0 && !remoteResetWins && !remoteRestoreWins) {
+        pick = false;                                  // 뒤진 기록으로 내 진행을 깎지 않는다
+      } else if (cmpProgress > 0 && !afterLocalReset) {
+        pick = true;                                   // 내 기록이 더 뒤졌으면 저장 시각과 상관없이 받아온다
+      } else {
+        pick = (rT > lT && !firewall && !afterLocalReset) || rescue;
+      }
+    }
     var takeQuests = forceRemote === true || (rescue && !firewall);
     ['townName', 'charName', 'level', 'exp', 'coins', 'gems', 'streak', 'totalQuests', 'totalFocusMin',
       'focusDate', 'focusMinToday', 'sessionsToday', 'lastVisit', 'lastActive', 'seenWelcome', 'sound', 'notif', 'note', 'newsClosed',
@@ -5571,6 +5604,9 @@ html[data-theme="day"] .stage.is-day{background:radial-gradient(120% 90% at 50% 
       var rd = remote.data || {};
       var remoteEmpty = (rd.level || 1) <= 1 && (rd.exp || 0) === 0 && (rd.totalQuests || 0) === 0 && (rd.totalFocusMin || 0) === 0;
       var mineAhead = (S.level || 1) > 1 || (S.exp || 0) > 0 || (S.totalQuests || 0) > 0 || (S.totalFocusMin || 0) > 0;
+      // 상대 Gist 가 내 기록보다 진행이 뒤졌다면(Lv.3 · 25 EXP ← Lv.3 · 40 EXP) 내 기록을 다시 올려 맞춘다.
+      // (앱을 켜기만 해도 올라간 저장 시각 때문에 뒤진 기록이 Gist 에 남아 있던 경우)
+      if (compareProgress(rd, S) < 0) return pushGist(SY.gistId);
       // 상대 기록이 내 초기화를 아는가: 상대도 초기화 흔적(resetAt > 0)이 있고, 내 초기화 뒤에 저장한 기록
       // → 그 기기에서 진짜로 키운 기록이므로 내 초기화 상태로 덮어쓰면 안 된다 (Lv.2 → Lv.1 역전 버그)
       var remoteKnowsReset = (rd.resetAt || 0) > 0 && (rT || 0) >= (S.resetAt || 0) && !remoteEmpty;
